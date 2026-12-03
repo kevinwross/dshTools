@@ -101,5 +101,5 @@ Remove-Item "$env:USERPROFILE\.agents\skills"    # removes the junction, not the
   that excludes `*.png` and `captures/` — grab-window's default output — so clones stay
   small. Keep capture PNGs out of the history by writing them where that ignores them.
 - The installer deliberately does not touch Ollama models, provider settings, or
-  `cordis.patch.yml`. Those are machine-specific and documented separately in
-  [MakeOrnithWorkWithDSH.md](MakeOrnithWorkWithDSH.md).
+  `cordis.patch.yml`. Those are machine-specific and belong to the DSH profile, not to
+  this repository.
