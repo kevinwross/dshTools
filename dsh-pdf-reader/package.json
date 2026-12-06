@@ -1,0 +1,24 @@
+{
+  "name": "@local/dsh-tool-pdf-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Adds the pdf-reader tool: extracts the text of a PDF file page by page on the host, with no external dependencies.",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

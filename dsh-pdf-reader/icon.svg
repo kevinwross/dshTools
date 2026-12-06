@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="PDF reader">
+  <defs>
+    <mask id="pdf-reader-lens">
+      <rect width="36" height="36" fill="#fff"/>
+      <circle cx="22.5" cy="22" r="6" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#pdf-reader-lens)" fill="none" stroke="#5b6ee1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 5h8.5L21.5 10v17H8z"/>
+    <path d="M16.5 5v5h5"/>
+    <path d="M11 13.5h6.5M11 16.5h6.5M11 19.5h4"/>
+  </g>
+  <circle cx="22.5" cy="22" r="5.5" fill="none" stroke="#5b6ee1" stroke-width="2"/>
+  <path d="M26.4 25.9l3.4 3.4" fill="none" stroke="#5b6ee1" stroke-width="2" stroke-linecap="round"/>
+</svg>

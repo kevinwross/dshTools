@@ -8,7 +8,8 @@ DSH Tools/
 ├── install.ps1              # the installer
 ├── skills/
 │   └── grab-window/         # shared skill: SKILL.md + grab-window.ps1
-└── local-datetime/          # DSH plugin package (@local/dsh-tool-local-datetime)
+├── local-datetime/          # DSH plugin package (@local/dsh-tool-local-datetime)
+└── dsh-pdf-reader/          # DSH plugin package (@local/dsh-tool-pdf-reader)
 ```
 
 ## Prerequisites
@@ -66,14 +67,16 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.agents\skills" `
 #    setlocal
 #    pwsh -NoProfile -File "C:\path\to\DSH Tools\skills\grab-window\grab-window.ps1" %*
 
-# 3. the plugin
+# 3. the plugins (one add per plugin folder)
 dsh plugin --profile web add "C:\path\to\DSH Tools\local-datetime"
+dsh plugin --profile web add "C:\path\to\DSH Tools\dsh-pdf-reader"
 ```
 
 ## Uninstall
 
 ```powershell
 dsh plugin --profile web remove @local/dsh-tool-local-datetime
+dsh plugin --profile web remove @local/dsh-tool-pdf-reader
 Remove-Item "$env:USERPROFILE\.local\bin\grab-window.cmd"
 Remove-Item "$env:USERPROFILE\.agents\skills"    # removes the junction, not the target
 ```

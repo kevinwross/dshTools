@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PDF Reader",
+    "description": "Adds the pdf-reader tool so every model can extract the text of a PDF file page by page — manuals, reports, and papers — without rendering images or needing external software."
+  }
+}

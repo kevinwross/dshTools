@@ -1,0 +1,7 @@
+# Host-only bundle: one global tool row. Registered on the root context, so the
+# pdf-reader tool is visible to every Agent in this profile.
+
+- insert:
+    - id: pdf-reader
+      name: '@local/dsh-tool-pdf-reader'
+      config: {}

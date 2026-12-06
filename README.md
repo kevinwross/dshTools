@@ -7,6 +7,7 @@ installer that puts both in place on a new machine.
 |---|---|
 | `skills/grab-window/` | Agent skill + `grab-window.ps1`: capture a PNG of a Windows window or desktop region |
 | `local-datetime/` | DSH plugin `@local/dsh-tool-local-datetime`: the host's current date and time |
+| `dsh-pdf-reader/` | DSH plugin `@local/dsh-tool-pdf-reader`: extract the text of a PDF file page by page, no external software |
 | `install.ps1` | Idempotent installer: skill-root junction, PATH shims, plugin registration |
 | `INSTALL.md` | Prerequisites, options, manual equivalent, uninstall |
 | `FixBashSandboxOnLinux.md` | Linux: why every shell command fails with `no sandbox backend is usable`, and how to fix both backends |
