@@ -22,6 +22,7 @@ import {
   objStmPdf,
   shortTextPdf,
   simplePdf,
+  unsupportedHandlerPdf,
 } from './fixtures.mjs'
 
 const workdir = await mkdtemp(join(tmpdir(), 'dsh-pdf-reader-'))
@@ -98,6 +99,10 @@ for (const fixture of encryptedFixtures) {
 
 test('reports a PDF whose empty password fails as needing a password', async () => {
   await assert.rejects(() => read(encryptedPdf()), /password/i)
+})
+
+test('names an unsupported security handler instead of failing silently', async () => {
+  await assert.rejects(() => read(unsupportedHandlerPdf()), /not supported/i)
 })
 
 test('reports a page with no text instead of inventing one', async () => {

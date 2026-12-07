@@ -225,6 +225,22 @@ export function encryptedPdf() {
   ], { trailerDict: '/Encrypt 9 0 R' })
 }
 
+/**
+ * A PDF sealed by a security handler other than the standard one, which this reader
+ * must name in its error rather than treat as text.
+ */
+export function unsupportedHandlerPdf() {
+  const content = Buffer.from('BT /F1 12 Tf 72 720 Td (Not readable here.) Tj ET', 'latin1')
+  return buildPdf([
+    { num: 1, dict: '<</Type/Catalog/Pages 2 0 R>>' },
+    { num: 2, dict: '<</Type/Pages/Count 1/Kids[3 0 R]>>' },
+    { num: 3, dict: '<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 5 0 R>>>>/Contents 4 0 R>>' },
+    { num: 4, dict: `<</Length ${content.length}>>`, data: content },
+    { num: 5, dict: '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>' },
+    { num: 9, dict: '<</Filter/Adobe.PubSec/SubFilter/adbe.pkcs7.s5/V 4/R 4/Length 128>>' },
+  ], { trailerDict: '/Encrypt 9 0 R' })
+}
+
 /** A page that draws only an image: there is no text to extract. */
 export function imageOnlyPdf() {
   const content = Buffer.from('q 612 0 0 792 0 0 cm /Im1 Do Q', 'latin1')
