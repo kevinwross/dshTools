@@ -14,6 +14,7 @@ import { join } from 'node:path'
 import { definition } from '../index.js'
 import {
   encryptedPdf,
+  formXObjectPdf,
   identityHPdf,
   imageOnlyPdf,
   kerningPdf,
@@ -76,6 +77,13 @@ test('keeps pages whose text is shorter than a sentence', async () => {
   const result = await read(shortTextPdf('Hi'))
   assert.equal(result.pageCount, 1)
   assert.equal(flatten(result.pages[0].text), 'Hi')
+})
+
+test('reads text drawn inside a form XObject', async () => {
+  const source = 'Header drawn by a form.'
+  const result = await read(formXObjectPdf(source))
+  assert.equal(result.pageCount, 1)
+  assert.equal(flatten(result.pages[0].text), source)
 })
 
 test('reports an encrypted PDF as such instead of returning bytes', async () => {

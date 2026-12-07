@@ -236,3 +236,21 @@ export function imageOnlyPdf() {
     { num: 5, dict: '<</Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceGray/BitsPerComponent 8/Length 1>>', data: Buffer.from([0x00]) },
   ])
 }
+
+/**
+ * One page that draws its text inside a form XObject, with the font declared only in
+ * the form's own resources — the shape headers and watermarks use.
+ * @param {string} text
+ */
+export function formXObjectPdf(text) {
+  const pageContent = Buffer.from('q /Fm1 Do Q', 'latin1')
+  const formContent = Buffer.from(`BT /F1 12 Tf 72 720 Td (${escapeLiteral(text)}) Tj ET`, 'latin1')
+  return buildPdf([
+    { num: 1, dict: '<</Type/Catalog/Pages 2 0 R>>' },
+    { num: 2, dict: '<</Type/Pages/Count 1/Kids[3 0 R]>>' },
+    { num: 3, dict: '<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</Fm1 5 0 R>>>>/Contents 4 0 R>>' },
+    { num: 4, dict: `<</Length ${pageContent.length}>>`, data: pageContent },
+    { num: 5, dict: `<</Type/XObject/Subtype/Form/BBox[0 0 612 792]/Resources<</Font<</F1 6 0 R>>>>/Length ${formContent.length}>>`, data: formContent },
+    { num: 6, dict: '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>' },
+  ])
+}

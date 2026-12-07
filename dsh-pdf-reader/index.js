@@ -683,7 +683,14 @@ function extractText(content, page, objects, depth = 0) {
         const bytes = decodeStream(object)
         if (!bytes) break
         show()
-        out += extractText(latin1(bytes), page, objects, depth + 1)
+        // A form carries its own resources; they win over the page's for the names
+        // the form declares, while undeclared names fall back to the page context.
+        const formResources = pageResources(object.dict, null, objects)
+        const formContext = {
+          decoders: new Map([...page.decoders, ...fontDecoders(formResources, objects)]),
+          xobjects: new Map([...page.xobjects, ...formResources.xobjects]),
+        }
+        out += extractText(latin1(bytes), formContext, objects, depth + 1)
         pushLine()
         break
       }
