@@ -35,7 +35,7 @@ machine that hosts the agent, without rendering pages or calling external softwa
 
 ```powershell
 cd dsh-pdf-reader
-npm test        # node --test tests/
+npm test        # node --test
 ```
 
 Every fixture is generated in memory by `tests/fixtures.mjs`, so the suite needs no

@@ -199,12 +199,24 @@ foreach ($plugin in $plugins) {
     $installed = $false
     if (Test-Path $profileManifest) {
         $profilePkg = Get-Content $profileManifest -Raw | ConvertFrom-Json
-        $inDeps = $profilePkg.dependencies.PSObject.Properties.Name -contains $plugin.Name
+        $dep = $profilePkg.dependencies.PSObject.Properties[$plugin.Name]
+        $inDeps = $null -ne $dep
         $inBundles = $profilePkg.dsh.profile.bundles -contains $plugin.Name
         $installed = $inDeps -and $inBundles
         if ($inDeps -and -not $inBundles) {
             Write-Warn "$($plugin.Name) is a dependency but missing from bundles; re-adding"
             $installed = $false
+        }
+        elseif ($inDeps) {
+            # The name alone proves nothing: when this repository moves, the profile keeps
+            # the old link, and dsh then fails to resolve the bundle at startup. Compare
+            # the recorded link target with where the plugin is now.
+            $recorded = ([string]$dep.Value -replace '^link:', '').Replace('\', '/').TrimEnd('/')
+            $expected = $plugin.Path.Replace('\', '/').TrimEnd('/')
+            if ($recorded -ine $expected) {
+                Write-Warn "$($plugin.Name) links to $recorded, not $expected; re-adding"
+                $installed = $false
+            }
         }
     }
 

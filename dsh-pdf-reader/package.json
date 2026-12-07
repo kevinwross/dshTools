@@ -18,7 +18,7 @@
   ],
   "icon": "./icon.svg",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test"
   },
   "dsh": {
     "bundle": {
