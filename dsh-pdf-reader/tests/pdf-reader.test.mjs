@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { definition } from '../index.js'
+import { encryptedFixtures } from './encrypted-fixtures.mjs'
 import {
   encryptedPdf,
   formXObjectPdf,
@@ -86,8 +87,17 @@ test('reads text drawn inside a form XObject', async () => {
   assert.equal(flatten(result.pages[0].text), source)
 })
 
-test('reports an encrypted PDF as such instead of returning bytes', async () => {
-  await assert.rejects(() => read(encryptedPdf()), /encrypt/i)
+for (const fixture of encryptedFixtures) {
+  test(`reads a PDF encrypted with ${fixture.algorithm} and an empty user password`, async () => {
+    const result = await read(Buffer.from(fixture.pdf, 'base64'))
+    assert.equal(result.pageCount, 2)
+    assert.equal(flatten(result.pages[0].text), 'Hello from page one. Second line of page one.')
+    assert.equal(flatten(result.pages[1].text), 'Page two lives here.')
+  })
+}
+
+test('reports a PDF whose empty password fails as needing a password', async () => {
+  await assert.rejects(() => read(encryptedPdf()), /password/i)
 })
 
 test('reports a page with no text instead of inventing one', async () => {
